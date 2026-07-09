@@ -1,0 +1,100 @@
+body {
+  margin: 0;
+  background-color: #121216; /* 깊은 어둠의 세계관 배경 */
+  color: #e5e5ea;
+  font-family: 'Malgun Gothic', sans-serif;
+}
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* 상단 캐릭터 프로필 카드 */
+.profile-card {
+  background: linear-gradient(135deg, #1e1e24 0%, #2a2a35 100%);
+  border: 2px solid #ffd700; /* 골드 보더 */
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.hp-bar-bg {
+  background-color: #333;
+  border-radius: 4px;
+  height: 20px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.hp-bar-fill {
+  background: linear-gradient(90deg, #ff3b30, #ff453a);
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* 3단 분할 레이아웃 (장비 | 인벤토리 | 퀘스트) */
+.game-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1.5fr;
+  gap: 20px;
+}
+
+.panel {
+  background-color: #1c1c24;
+  border: 1px solid #3a3a4a;
+  border-radius: 8px;
+  padding: 15px;
+  min-height: 400px;
+}
+
+.panel h3 {
+  color: #4da6ff; /* 시안 컬러 포인트 */
+  border-bottom: 1px solid #3a3a4a;
+  padding-bottom: 8px;
+  margin-top: 0;
+}
+
+/* 인벤토리 격자 아이템 slot */
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.item-slot {
+  background-color: #252530;
+  border: 1px solid #444455;
+  border-radius: 6px;
+  padding: 10px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.btn-sell {
+  background-color: #e5a93c;
+  color: #121216;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.btn-sell:hover {
+  background-color: #ffd700;
+}
+
+/* 퀘스트 카드 */
+.quest-card {
+  background-color: #22222c;
+  border-left: 4px solid #ff80df;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 0 6px 6px 0;
+}

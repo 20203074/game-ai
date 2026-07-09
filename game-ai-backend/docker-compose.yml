@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  # 데이터베이스 서비스 (PostgreSQL)
+  db:
+    image: postgres:15-alpine
+    container_name: game_ai_db
+    restart: always
+    environment:
+      POSTGRES_USER: ai_developer
+      POSTGRES_PASSWORD: secret_password123
+      POSTGRES_DB: game_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 게임 백엔드 API 서비스
+  backend:
+    build: .
+    container_name: game_ai_api
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app
+    environment:
+      - DATABASE_URL=postgresql://ai_developer:secret_password123@db:5432/game_db
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
